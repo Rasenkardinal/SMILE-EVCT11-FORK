@@ -53,6 +53,12 @@ def fake_async_call_later(hass, seconds, callback):
     return call.cancel
 
 
+def fake_callback(func):
+    """Mark a function like homeassistant.core.callback does."""
+    func._hass_callback = True
+    return func
+
+
 def load_coordinator_methods():
     module = ast.parse(COORDINATOR_FILE.read_text(encoding="utf-8"))
     original = next(
@@ -87,6 +93,7 @@ def load_coordinator_methods():
     namespace = {
         "Any": typing.Any,
         "async_call_later": fake_async_call_later,
+        "callback": fake_callback,
         "_POST_WRITE_READBACK_SECONDS": 3,
         "time": SimpleNamespace(monotonic=lambda: 100),
         "AuthenticationError": AuthenticationError,
@@ -139,6 +146,9 @@ class FakeCoordinator(Methods):
 class FollowupReadbackTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         scheduled_calls.clear()
+
+    async def test_mode_expiry_runs_in_event_loop(self):
+        self.assertTrue(getattr(Methods._mode_expired, "_hass_callback", False))
 
     async def test_mode_acceptance_notifies_immediately_and_expiry_notifies_again(self):
         coordinator = FakeCoordinator()

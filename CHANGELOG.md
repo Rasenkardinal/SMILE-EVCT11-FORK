@@ -1,5 +1,12 @@
 # Changelog
 
+## Fork 0.11.11 – 2027-01-01
+
+- Ablauf des Lademodus-Timers läuft jetzt in der Event-Loop von Home Assistant.
+  Behebt die Fehler „calls async_write_ha_state from a thread other than the
+  event loop“ und „Unexpected error updating listener“.
+- Regressionstest ergänzt.
+
 ## Fork 0.11.10 – 2026-11-23
 
 - Ladestrom und bei G2T Phasenwahl und Smart Mode werden für jeden

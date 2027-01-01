@@ -1,6 +1,6 @@
 # AlphaESS Wallbox Bridge – persönlicher Fork
 
-> **Fork-Version 0.11.10 (Beta)** – basierend auf dem Originalstand 0.5.7.
+> **Fork-Version 0.11.11 (Beta)** – basierend auf dem Originalstand 0.5.7.
 
 ## Zweck dieses Forks
 
@@ -112,7 +112,7 @@ Die Akku-Schutzwerte sind ebenfalls direkt verfügbar: „Akku-Minimum (SOC)“
 und „Akku-Hysterese“ lassen sich im Dashboard als Slider einstellen und werden
 ohne Neustart der Regelung übernommen.
 
-Die Fork-Version **0.11.10** wird als GitHub-Release **`v0.11.10`** für HACS
+Die Fork-Version **0.11.11** wird als GitHub-Release **`v0.11.11`** für HACS
 bereitgestellt. Seit 0.11.8 gibt es die live einstellbaren Akku-Schutzslider „Akku-Minimum
 (SOC)“ (0–100 %) und „Akku-Hysterese“ (1–50 %). Sie sind nur bei aktivem Modus 5
 verfügbar und aktualisieren die laufende Regelung sofort. Die Lademodi heißen
@@ -120,7 +120,7 @@ verfügbar und aktualisieren die laufende Regelung sofort. Die Lademodi heißen
 Ab 0.11.9 ist die deaktivierte Gerätenamen-Voranstellung zusätzlich direkt an
 beiden Akku-Slider-Klassen festgelegt. In Home Assistant gespeicherte eigene
 Entitätsnamen werden nicht überschrieben.
-Insgesamt bestehen **133 automatisierte Tests**.
+Insgesamt bestehen **134 automatisierte Tests**.
 Die Änderungshistorie steht im [Changelog](CHANGELOG.md).
 
 **Bis v0.7.3** war die globale Ladestrom-Eingabe auf Modus 4 beschränkt.
